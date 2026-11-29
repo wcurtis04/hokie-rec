@@ -1,0 +1,245 @@
+{
+  "description": "40 natural-language SQL evaluation questions for Hokie Rec. Each gold_sql query targets the project's PostgreSQL schema.",
+  "questions": [
+    {
+      "id": "q01",
+      "difficulty": "easy",
+      "question": "What sports are available, and what are the minimum and maximum roster sizes for each sport?",
+      "gold_sql": "SELECT sport_name, min_roster_size, max_roster_size FROM Sport ORDER BY sport_name"
+    },
+    {
+      "id": "q02",
+      "difficulty": "easy",
+      "question": "List every league's display name, sport, term, and start and end dates.",
+      "gold_sql": "SELECT league_id, league_name, sport_name, term, start_date, end_date FROM LeagueView ORDER BY start_date, league_name"
+    },
+    {
+      "id": "q03",
+      "difficulty": "easy",
+      "question": "Which teams currently have active status?",
+      "gold_sql": "SELECT team_id, team_name, league_id, registered_at FROM Team WHERE status = 'active' ORDER BY team_name"
+    },
+    {
+      "id": "q04",
+      "difficulty": "easy",
+      "question": "List the first and last names of all active player accounts.",
+      "gold_sql": "SELECT user_id, first_name, last_name FROM Users WHERE role = 'player' AND is_active = TRUE ORDER BY last_name, first_name"
+    },
+    {
+      "id": "q05",
+      "difficulty": "easy",
+      "question": "Which roster invitations are still pending, and which team and player are each invitation for?",
+      "gold_sql": "SELECT r.membership_id, t.team_name, u.first_name, u.last_name, r.invited_at FROM RosterMembership r JOIN Team t ON t.team_id = r.team_id JOIN Users u ON u.user_id = r.user_id WHERE r.status = 'invited' ORDER BY r.invited_at, t.team_name"
+    },
+    {
+      "id": "q06",
+      "difficulty": "easy",
+      "question": "Show each scheduled game with its start time, league name, and facility name.",
+      "gold_sql": "SELECT g.game_id, g.start_time, l.league_name, f.facility_name FROM Game g JOIN LeagueView l ON l.league_id = g.league_id JOIN Facility f ON f.facility_id = g.facility_id WHERE g.status = 'scheduled' ORDER BY g.start_time"
+    },
+    {
+      "id": "q07",
+      "difficulty": "easy",
+      "question": "List open incident reports with their type, filing time, and description.",
+      "gold_sql": "SELECT incident_id, incident_type, filed_at, description FROM IncidentReport WHERE status = 'open' ORDER BY filed_at"
+    },
+    {
+      "id": "q08",
+      "difficulty": "easy",
+      "question": "What are the latest reported scores for completed games?",
+      "gold_sql": "SELECT g.game_id, s.home_score, s.away_score, s.forfeit_team_id, s.submitted_at FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE g.status = 'completed' ORDER BY g.game_id"
+    },
+    {
+      "id": "q09",
+      "difficulty": "easy",
+      "question": "List each team and its captain's name.",
+      "gold_sql": "SELECT t.team_id, t.team_name, u.first_name AS captain_first_name, u.last_name AS captain_last_name FROM Team t JOIN Users u ON u.user_id = t.captain_id ORDER BY t.team_name"
+    },
+    {
+      "id": "q10",
+      "difficulty": "easy",
+      "question": "How many teams are registered in each league, including leagues with no teams?",
+      "gold_sql": "SELECT l.league_id, l.league_name, COUNT(t.team_id) AS team_count FROM LeagueView l LEFT JOIN Team t ON t.league_id = l.league_id GROUP BY l.league_id, l.league_name ORDER BY l.league_name"
+    },
+    {
+      "id": "q11",
+      "difficulty": "easy",
+      "question": "How many games are there for each game status?",
+      "gold_sql": "SELECT status, COUNT(*) AS game_count FROM Game GROUP BY status ORDER BY status"
+    },
+    {
+      "id": "q12",
+      "difficulty": "easy",
+      "question": "List every facility and the number of games scheduled there, including facilities with no games.",
+      "gold_sql": "SELECT f.facility_id, f.facility_name, COUNT(g.game_id) AS game_count FROM Facility f LEFT JOIN Game g ON g.facility_id = f.facility_id GROUP BY f.facility_id, f.facility_name ORDER BY f.facility_name"
+    },
+    {
+      "id": "q13",
+      "difficulty": "easy",
+      "question": "How many active roster members does each team have? Include teams with no active members.",
+      "gold_sql": "SELECT t.team_id, t.team_name, COUNT(r.membership_id) FILTER (WHERE r.status = 'active') AS active_member_count FROM Team t LEFT JOIN RosterMembership r ON r.team_id = t.team_id GROUP BY t.team_id, t.team_name ORDER BY t.team_name"
+    },
+    {
+      "id": "q14",
+      "difficulty": "easy",
+      "question": "How many leagues are offered for each sport?",
+      "gold_sql": "SELECT s.sport_name, COUNT(l.league_id) AS league_count FROM Sport s LEFT JOIN League l ON l.sport_id = s.sport_id GROUP BY s.sport_id, s.sport_name ORDER BY s.sport_name"
+    },
+    {
+      "id": "q15",
+      "difficulty": "medium",
+      "question": "Show every roster member's name, team, and membership status.",
+      "gold_sql": "SELECT u.user_id, u.first_name, u.last_name, t.team_name, r.status AS membership_status FROM RosterMembership r JOIN Users u ON u.user_id = r.user_id JOIN Team t ON t.team_id = r.team_id ORDER BY t.team_name, u.last_name, u.first_name"
+    },
+    {
+      "id": "q16",
+      "difficulty": "medium",
+      "question": "Which officials are assigned to games, and what is each assignment's status and position?",
+      "gold_sql": "SELECT a.assignment_id, g.game_id, u.first_name, u.last_name, a.position, a.status FROM OfficiatingAssignment a JOIN Users u ON u.user_id = a.official_id JOIN Game g ON g.game_id = a.game_id ORDER BY g.start_time, u.last_name"
+    },
+    {
+      "id": "q17",
+      "difficulty": "medium",
+      "question": "For each completed game, show the home and away team names and the latest score report.",
+      "gold_sql": "SELECT g.game_id, home.team_name AS home_team, away.team_name AS away_team, s.home_score, s.away_score, s.forfeit_team_id FROM Game g LEFT JOIN Team home ON home.team_id = g.home_team_id LEFT JOIN Team away ON away.team_id = g.away_team_id JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE g.status = 'completed' ORDER BY g.game_id"
+    },
+    {
+      "id": "q18",
+      "difficulty": "medium",
+      "question": "For each game that has a score report, show the latest report's submitter and submission time.",
+      "gold_sql": "SELECT g.game_id, s.report_id, u.first_name, u.last_name, s.submitted_at FROM LatestScoreReport s JOIN Game g ON g.game_id = s.game_id JOIN Users u ON u.user_id = s.submitted_by ORDER BY g.game_id"
+    },
+    {
+      "id": "q19",
+      "difficulty": "medium",
+      "question": "For every league, how many games are scheduled and how many are completed?",
+      "gold_sql": "SELECT l.league_id, l.league_name, COUNT(g.game_id) FILTER (WHERE g.status = 'scheduled') AS scheduled_games, COUNT(g.game_id) FILTER (WHERE g.status = 'completed') AS completed_games FROM LeagueView l LEFT JOIN Game g ON g.league_id = l.league_id GROUP BY l.league_id, l.league_name ORDER BY l.league_name"
+    },
+    {
+      "id": "q20",
+      "difficulty": "medium",
+      "question": "Which players are not currently active on any team?",
+      "gold_sql": "SELECT u.user_id, u.first_name, u.last_name FROM Users u WHERE u.role = 'player' AND NOT EXISTS (SELECT 1 FROM RosterMembership r WHERE r.user_id = u.user_id AND r.status = 'active') ORDER BY u.last_name, u.first_name"
+    },
+    {
+      "id": "q21",
+      "difficulty": "medium",
+      "question": "For each league with teams, what is the average number of active players per team?",
+      "gold_sql": "SELECT l.league_id, l.league_name, ROUND(COUNT(r.membership_id) FILTER (WHERE r.status = 'active')::numeric / NULLIF(COUNT(DISTINCT t.team_id), 0), 2) AS average_active_roster_size FROM LeagueView l LEFT JOIN Team t ON t.league_id = l.league_id LEFT JOIN RosterMembership r ON r.team_id = t.team_id GROUP BY l.league_id, l.league_name ORDER BY l.league_name"
+    },
+    {
+      "id": "q22",
+      "difficulty": "medium",
+      "question": "How many games have been assigned to each facility, split by game status?",
+      "gold_sql": "SELECT f.facility_name, g.status, COUNT(g.game_id) AS game_count FROM Facility f LEFT JOIN Game g ON g.facility_id = f.facility_id GROUP BY f.facility_id, f.facility_name, g.status ORDER BY f.facility_name, g.status"
+    },
+    {
+      "id": "q23",
+      "difficulty": "medium",
+      "question": "Which players have been active on teams in more than one sport?",
+      "gold_sql": "SELECT u.user_id, u.first_name, u.last_name, COUNT(DISTINCT s.sport_id) AS sport_count FROM Users u JOIN RosterMembership r ON r.user_id = u.user_id AND r.status = 'active' JOIN Team t ON t.team_id = r.team_id JOIN League l ON l.league_id = t.league_id JOIN Sport s ON s.sport_id = l.sport_id WHERE u.role = 'player' GROUP BY u.user_id, u.first_name, u.last_name HAVING COUNT(DISTINCT s.sport_id) > 1 ORDER BY u.last_name, u.first_name"
+    },
+    {
+      "id": "q24",
+      "difficulty": "medium",
+      "question": "For each incident report, show who filed it and the name of the involved user, if one is listed.",
+      "gold_sql": "SELECT i.incident_id, i.incident_type, i.status, filer.first_name AS filer_first_name, filer.last_name AS filer_last_name, involved.first_name AS involved_first_name, involved.last_name AS involved_last_name FROM IncidentReport i JOIN Users filer ON filer.user_id = i.filed_by LEFT JOIN Users involved ON involved.user_id = i.involved_user_id ORDER BY i.filed_at"
+    },
+    {
+      "id": "q25",
+      "difficulty": "medium",
+      "question": "Which teams have an active roster larger than their sport's minimum roster size?",
+      "gold_sql": "SELECT t.team_id, t.team_name, s.sport_name, COUNT(r.membership_id) AS active_players, s.min_roster_size FROM Team t JOIN League l ON l.league_id = t.league_id JOIN Sport s ON s.sport_id = l.sport_id LEFT JOIN RosterMembership r ON r.team_id = t.team_id AND r.status = 'active' GROUP BY t.team_id, t.team_name, s.sport_name, s.min_roster_size HAVING COUNT(r.membership_id) > s.min_roster_size ORDER BY t.team_name"
+    },
+    {
+      "id": "q26",
+      "difficulty": "medium",
+      "question": "Which teams have not played in any completed game?",
+      "gold_sql": "SELECT t.team_id, t.team_name FROM Team t WHERE NOT EXISTS (SELECT 1 FROM Game g WHERE g.status = 'completed' AND t.team_id IN (g.home_team_id, g.away_team_id)) ORDER BY t.team_name"
+    },
+    {
+      "id": "q27",
+      "difficulty": "hard",
+      "question": "For each team, calculate its regular-season wins, losses, ties, points scored, points allowed, and point difference using the latest report for each game. A forfeit counts as a loss for the forfeiting team.",
+      "gold_sql": "WITH sides AS (SELECT g.home_team_id AS team_id, s.home_score AS points_for, s.away_score AS points_against, s.forfeit_team_id FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE g.playoff_round IS NULL UNION ALL SELECT g.away_team_id, s.away_score, s.home_score, s.forfeit_team_id FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE g.playoff_round IS NULL), results AS (SELECT team_id, points_for, points_against, CASE WHEN forfeit_team_id IS NOT NULL THEN CASE WHEN forfeit_team_id = team_id THEN 'L' ELSE 'W' END WHEN points_for > points_against THEN 'W' WHEN points_for < points_against THEN 'L' ELSE 'T' END AS result FROM sides) SELECT t.team_id, t.team_name, COUNT(r.result) FILTER (WHERE r.result = 'W') AS wins, COUNT(r.result) FILTER (WHERE r.result = 'L') AS losses, COUNT(r.result) FILTER (WHERE r.result = 'T') AS ties, COALESCE(SUM(r.points_for), 0) AS points_for, COALESCE(SUM(r.points_against), 0) AS points_against, COALESCE(SUM(r.points_for), 0) - COALESCE(SUM(r.points_against), 0) AS point_difference FROM Team t LEFT JOIN results r ON r.team_id = t.team_id GROUP BY t.team_id, t.team_name ORDER BY wins DESC, point_difference DESC, t.team_name"
+    },
+    {
+      "id": "q28",
+      "difficulty": "hard",
+      "question": "Rank leagues by the number of distinct players currently active on their teams, showing tied leagues at the same rank.",
+      "gold_sql": "WITH league_counts AS (SELECT l.league_id, l.league_name, COUNT(DISTINCT r.user_id) FILTER (WHERE r.status = 'active') AS active_players FROM LeagueView l LEFT JOIN Team t ON t.league_id = l.league_id LEFT JOIN RosterMembership r ON r.team_id = t.team_id GROUP BY l.league_id, l.league_name) SELECT league_id, league_name, active_players, DENSE_RANK() OVER (ORDER BY active_players DESC) AS participation_rank FROM league_counts ORDER BY participation_rank, league_name"
+    },
+    {
+      "id": "q29",
+      "difficulty": "hard",
+      "question": "For each sport, how many regular-season game appearances resulted in a win, loss, or tie? Count each team's side of a game separately and treat forfeits as a loss for the forfeiting team.",
+      "gold_sql": "WITH sides AS (SELECT g.league_id, g.home_team_id AS team_id, s.home_score AS points_for, s.away_score AS points_against, s.forfeit_team_id FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE g.playoff_round IS NULL UNION ALL SELECT g.league_id, g.away_team_id, s.away_score, s.home_score, s.forfeit_team_id FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE g.playoff_round IS NULL), results AS (SELECT league_id, team_id, CASE WHEN forfeit_team_id IS NOT NULL THEN CASE WHEN forfeit_team_id = team_id THEN 'loss' ELSE 'win' END WHEN points_for > points_against THEN 'win' WHEN points_for < points_against THEN 'loss' ELSE 'tie' END AS outcome FROM sides) SELECT sp.sport_name, COUNT(*) FILTER (WHERE r.outcome = 'win') AS wins, COUNT(*) FILTER (WHERE r.outcome = 'loss') AS losses, COUNT(*) FILTER (WHERE r.outcome = 'tie') AS ties FROM results r JOIN Team t ON t.team_id = r.team_id JOIN League l ON l.league_id = r.league_id JOIN Sport sp ON sp.sport_id = l.sport_id GROUP BY sp.sport_id, sp.sport_name ORDER BY sp.sport_name"
+    },
+    {
+      "id": "q30",
+      "difficulty": "hard",
+      "question": "Which games have had more than one score report, and how many reports were submitted for each?",
+      "gold_sql": "SELECT g.game_id, COUNT(s.report_id) AS report_count FROM Game g JOIN ScoreReport s ON s.game_id = g.game_id GROUP BY g.game_id HAVING COUNT(s.report_id) > 1 ORDER BY report_count DESC, g.game_id"
+    },
+    {
+      "id": "q31",
+      "difficulty": "hard",
+      "question": "Show each player's recorded membership history, including the team and league name saved for each period and how many periods are recorded.",
+      "gold_sql": "SELECT u.user_id, u.first_name, u.last_name, mp.team_name, mp.league_name, mp.joined_at, mp.left_at, mp.end_reason, COUNT(*) OVER (PARTITION BY u.user_id) AS recorded_periods FROM MembershipPeriod mp JOIN Users u ON u.user_id = mp.user_id ORDER BY u.last_name, u.first_name, mp.joined_at"
+    },
+    {
+      "id": "q32",
+      "difficulty": "hard",
+      "question": "Rank officials by their total assignments and completed assignments, including officials with no assignments.",
+      "gold_sql": "SELECT u.user_id, u.first_name, u.last_name, COUNT(a.assignment_id) AS total_assignments, COUNT(a.assignment_id) FILTER (WHERE a.status = 'completed') AS completed_assignments, DENSE_RANK() OVER (ORDER BY COUNT(a.assignment_id) DESC) AS assignment_rank FROM Users u LEFT JOIN OfficiatingAssignment a ON a.official_id = u.user_id WHERE u.role = 'official' GROUP BY u.user_id, u.first_name, u.last_name ORDER BY assignment_rank, u.last_name, u.first_name"
+    },
+    {
+      "id": "q33",
+      "difficulty": "hard",
+      "question": "Which teams have more active roster members than the average active roster size of teams in their own league?",
+      "gold_sql": "WITH team_sizes AS (SELECT t.team_id, t.team_name, t.league_id, COUNT(r.membership_id) FILTER (WHERE r.status = 'active') AS active_players FROM Team t LEFT JOIN RosterMembership r ON r.team_id = t.team_id GROUP BY t.team_id, t.team_name, t.league_id), league_averages AS (SELECT league_id, AVG(active_players) AS average_active_players FROM team_sizes GROUP BY league_id) SELECT ts.team_id, ts.team_name, ts.active_players, la.average_active_players FROM team_sizes ts JOIN league_averages la ON la.league_id = ts.league_id WHERE ts.active_players > la.average_active_players ORDER BY ts.league_id, ts.active_players DESC, ts.team_name"
+    },
+    {
+      "id": "q34",
+      "difficulty": "hard",
+      "question": "Which games ended in a tie according to their latest score report, excluding forfeits?",
+      "gold_sql": "SELECT g.game_id, g.league_id, s.home_score, s.away_score FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE s.forfeit_team_id IS NULL AND s.home_score = s.away_score ORDER BY g.game_id"
+    },
+    {
+      "id": "q35",
+      "difficulty": "hard",
+      "question": "For each playoff game, show its league, round, home and away teams if assigned, and the next game it feeds into if one is set.",
+      "gold_sql": "SELECT g.game_id, l.league_name, g.playoff_round, home.team_name AS home_team, away.team_name AS away_team, next_game.game_id AS next_game_id FROM Game g JOIN LeagueView l ON l.league_id = g.league_id LEFT JOIN Team home ON home.team_id = g.home_team_id LEFT JOIN Team away ON away.team_id = g.away_team_id LEFT JOIN Game next_game ON next_game.game_id = g.next_game_id WHERE g.playoff_round IS NOT NULL ORDER BY l.league_name, g.playoff_round, g.game_id"
+    },
+    {
+      "id": "q36",
+      "difficulty": "hard",
+      "question": "Which teams have reached or exceeded their sport's maximum active roster size?",
+      "gold_sql": "SELECT t.team_id, t.team_name, sp.sport_name, COUNT(r.membership_id) AS active_players, sp.max_roster_size FROM Team t JOIN League l ON l.league_id = t.league_id JOIN Sport sp ON sp.sport_id = l.sport_id LEFT JOIN RosterMembership r ON r.team_id = t.team_id AND r.status = 'active' GROUP BY t.team_id, t.team_name, sp.sport_name, sp.max_roster_size HAVING COUNT(r.membership_id) >= sp.max_roster_size ORDER BY t.team_name"
+    },
+    {
+      "id": "q37",
+      "difficulty": "hard",
+      "question": "Which players have recorded membership periods on more than one distinct team in the same league?",
+      "gold_sql": "SELECT u.user_id, u.first_name, u.last_name, mp.league_name, COUNT(DISTINCT mp.team_name) AS distinct_teams FROM MembershipPeriod mp JOIN Users u ON u.user_id = mp.user_id GROUP BY u.user_id, u.first_name, u.last_name, mp.league_name HAVING COUNT(DISTINCT mp.team_name) > 1 ORDER BY u.last_name, u.first_name, mp.league_name"
+    },
+    {
+      "id": "q38",
+      "difficulty": "hard",
+      "question": "List open incident reports filed more than 30 days ago that have not been reviewed, along with the game and league.",
+      "gold_sql": "SELECT i.incident_id, i.incident_type, i.filed_at, g.game_id, l.league_name FROM IncidentReport i JOIN Game g ON g.game_id = i.game_id JOIN LeagueView l ON l.league_id = g.league_id WHERE i.status = 'open' AND i.reviewed_by IS NULL AND i.filed_at < NOW() - INTERVAL '30 days' ORDER BY i.filed_at"
+    },
+    {
+      "id": "q39",
+      "difficulty": "hard",
+      "question": "For each sport, what are the average home and away scores from the latest score reports that include a score?",
+      "gold_sql": "SELECT sp.sport_name, AVG(s.home_score)::numeric AS average_home_score, AVG(s.away_score)::numeric AS average_away_score FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id JOIN League l ON l.league_id = g.league_id JOIN Sport sp ON sp.sport_id = l.sport_id WHERE s.home_score IS NOT NULL AND s.away_score IS NOT NULL GROUP BY sp.sport_id, sp.sport_name ORDER BY sp.sport_name"
+    },
+    {
+      "id": "q40",
+      "difficulty": "hard",
+      "question": "For each league, which team or teams have the highest total points scored in regular-season games, based on the latest score report for each game?",
+      "gold_sql": "WITH team_points AS (SELECT g.league_id, g.home_team_id AS team_id, SUM(s.home_score) AS points_scored FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE g.playoff_round IS NULL AND s.home_score IS NOT NULL GROUP BY g.league_id, g.home_team_id UNION ALL SELECT g.league_id, g.away_team_id, SUM(s.away_score) FROM Game g JOIN LatestScoreReport s ON s.game_id = g.game_id WHERE g.playoff_round IS NULL AND s.away_score IS NOT NULL GROUP BY g.league_id, g.away_team_id), totals AS (SELECT league_id, team_id, SUM(points_scored) AS total_points FROM team_points GROUP BY league_id, team_id), ranked AS (SELECT league_id, team_id, total_points, RANK() OVER (PARTITION BY league_id ORDER BY total_points DESC) AS points_rank FROM totals) SELECT l.league_name, t.team_name, r.total_points FROM ranked r JOIN LeagueView l ON l.league_id = r.league_id JOIN Team t ON t.team_id = r.team_id WHERE r.points_rank = 1 ORDER BY l.league_name, t.team_name"
+    }
+  ]
+}

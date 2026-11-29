@@ -126,3 +126,9 @@ python -m seeds.seed_score_demo --development --upcoming
 ```
 
 The command preserves existing games and results and prints the demo game information. The upcoming game must fit within the demo league's season and an available time slot.
+
+## Grading natural-language-to-SQL prompts
+
+The standalone evaluator, input format, setup instructions, and tests are in
+[sql_grading/](./sql_grading/). Its instructions are in
+[sql_grading/README.md](./sql_grading/README.md).
