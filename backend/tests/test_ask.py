@@ -11,11 +11,18 @@ import psycopg
 from psycopg import sql as pgsql
 from psycopg.conninfo import make_conninfo
 
+from fastapi.testclient import TestClient
+
 import database
 import text_to_sql
+from main import app
+from routers import ask as ask_router
+from routers.auth import password_hasher
 from migrate import ensure_llm_roles
 from text_to_sql import AskError, EXAMPLES, build_prompt, check_select, extract_sql, run_sql, schema_text
 
+PASSWORD = "Ask test password"
+PLAYER, ADMIN = "simvt0001", "simvt0133"
 BASE_URL = None
 TEST_SCHEMA = "hokie_ask_test_" + uuid.uuid4().hex
 
@@ -32,6 +39,8 @@ def setUpModule():
             for name in ("schema", "auth", "roster", "phase3", "final_features", "seed"):
                 conn.execute((root / f"db/{name}.sql").read_text())
             ensure_llm_roles(conn)
+            conn.execute("INSERT INTO UserCredentials (user_id, password_hash) SELECT user_id, %s FROM Users "
+                         "WHERE vt_pid = ANY(%s)", (password_hasher.hash(PASSWORD), [PLAYER, ADMIN]))
     except Exception:
         tearDownModule()
         raise
@@ -149,6 +158,71 @@ class TextToSqlTest(unittest.TestCase):
         self.assertEqual(result["sql"], "SELECT nope FROM Team")
         self.assertIn("nope", result["error"])
         self.assertGreaterEqual(result["latency_seconds"], 0)
+
+
+client = TestClient(app, headers={"X-Requested-With": "HokieRec"})
+
+
+class AskApiTest(unittest.TestCase):
+    def setUp(self):
+        client.cookies.clear()
+        with database.db() as conn:
+            conn.execute("DELETE FROM AuthLoginAttempt")
+
+    def sign_in(self, pid):
+        response = client.post("/api/auth/login", json={"vt_pid": pid, "password": PASSWORD})
+        self.assertEqual(response.status_code, 200, response.text)
+
+    def ask(self, generated, condition="A"):
+        with patch.object(text_to_sql, "generate_sql", return_value=generated):
+            return client.post("/api/ask", json={"question": "anything", "condition": condition})
+
+    def test_requires_sign_in(self):
+        self.assertEqual(self.ask("SELECT 1").status_code, 401)
+
+    def test_player_uses_public_role(self):
+        self.sign_in(PLAYER)
+        response = self.ask("SELECT email FROM Users")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("permission denied", response.json()["error"])
+        self.assertEqual(response.json()["rows"], [])
+
+    def test_admin_uses_full_role(self):
+        self.sign_in(ADMIN)
+        response = self.ask("SELECT incident_id FROM IncidentReport")
+        self.assertEqual(response.status_code, 200)
+        self.assertIsNone(response.json()["error"])
+        self.assertEqual(response.json()["columns"], ["incident_id"])
+
+    def test_admin_still_cannot_read_secrets(self):
+        self.sign_in(ADMIN)
+        self.assertIn("permission denied", self.ask("SELECT password_hash FROM UserCredentials").json()["error"])
+
+    def test_write_sql_refused(self):
+        self.sign_in(ADMIN)
+        with database.db() as conn:
+            before = conn.execute("SELECT COUNT(*) AS n FROM Team").fetchone()["n"]
+        response = self.ask("DELETE FROM Team")
+        self.assertEqual(response.status_code, 422)
+        with database.db() as conn:
+            self.assertEqual(conn.execute("SELECT COUNT(*) AS n FROM Team").fetchone()["n"], before)
+
+    def test_bad_condition_is_422(self):
+        self.sign_in(PLAYER)
+        self.assertEqual(self.ask("SELECT 1", condition="D").status_code, 422)
+
+    def test_llm_down_is_502(self):
+        self.sign_in(PLAYER)
+        with patch.object(text_to_sql, "generate_sql", side_effect=text_to_sql.LlmUnavailable("off VPN")):
+            response = client.post("/api/ask", json={"question": "anything", "condition": "A"})
+        self.assertEqual(response.status_code, 502)
+        self.assertEqual(response.json()["detail"], "off VPN")
+
+    def test_rate_limited(self):
+        self.sign_in(PLAYER)
+        with patch.object(ask_router, "RATE_LIMIT", 2):
+            codes = [self.ask("SELECT 1").status_code for _ in range(3)]
+        self.assertEqual(codes, [200, 200, 429])
 
 
 if __name__ == "__main__":

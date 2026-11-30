@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 
 from database import db
 from routers import (
-    admin, assignments, auth, games, incidents, leagues,
+    admin, ask, assignments, auth, games, incidents, leagues,
     playoffs, players, profiles, reports, scores, teams,
 )
 
@@ -24,7 +24,7 @@ async def lifespan(app):
 
 app = FastAPI(lifespan=lifespan)
 for route_module in (
-    auth, admin, incidents, scores, profiles, playoffs,
+    auth, admin, ask, incidents, scores, profiles, playoffs,
     leagues, teams, games, assignments, players, reports,
 ):
     app.include_router(route_module.router)
