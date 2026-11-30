@@ -57,7 +57,8 @@ python sql_grading/grade_sql.py sql_grading/runs/2026-11-30-benchmark.json --out
 ```
 
 The output also stores the model name, run date and exact prompt text for the report. Each run may
-carry `generation_error` (the model gave no usable SQL, or the SQL guard refused it) or
+carry `generation_error` (the model gave no usable SQL, or the SQL guard refused it; refused SQL is
+saved as `refused_sql`, not `sql`, so the grader never runs it) or
 `execution_error` (the query failed on the read-only role). The runner exits with an error if any
 call could not reach ARC; rerun before grading.
 

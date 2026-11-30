@@ -1,6 +1,7 @@
 """Ask Hokie Rec (text-to-SQL) tests; every write stays in a disposable schema."""
 
 import json
+import os
 import re
 import unittest
 import uuid
@@ -29,6 +30,8 @@ TEST_SCHEMA = "hokie_ask_test_" + uuid.uuid4().hex
 
 def setUpModule():
     global BASE_URL
+    if not os.environ.get("LLM_DB_PASSWORD"):
+        raise unittest.SkipTest("LLM_DB_PASSWORD is not set; see .env.example")
     BASE_URL = database.DATABASE_URL
     with psycopg.connect(BASE_URL) as conn:
         conn.execute(pgsql.SQL("CREATE SCHEMA {}").format(pgsql.Identifier(TEST_SCHEMA)))
@@ -60,6 +63,14 @@ def denied(full, query):
         except psycopg.errors.InsufficientPrivilege:
             return True
     return False
+
+
+class MigrateTest(unittest.TestCase):
+    def test_missing_password_skips_roles_instead_of_failing(self):
+        with patch.dict(os.environ), database.db() as conn:
+            os.environ.pop("LLM_DB_PASSWORD")
+            self.assertFalse(ensure_llm_roles(conn))
+            self.assertEqual(conn.execute("SELECT 1 AS ok").fetchone()["ok"], 1)  # transaction still usable
 
 
 class RoleTest(unittest.TestCase):
@@ -171,6 +182,23 @@ class TextToSqlTest(unittest.TestCase):
             result = run_sql(conn, query, limit=3)
         self.assertEqual([r[0] for r in result["rows"]], [1, 2, 3])
         self.assertTrue(result["truncated"])
+
+    def test_ask_releases_connection_during_llm_call(self):
+        seen = {}
+        real_build = text_to_sql.build_prompt
+
+        def build(condition, conn):
+            seen["conn"] = conn
+            return real_build(condition, conn)
+
+        def generate(messages, question):
+            seen["closed_during_call"] = seen["conn"].closed
+            return "SELECT 1 AS n"
+
+        with patch.object(text_to_sql, "build_prompt", build), patch.object(text_to_sql, "generate_sql", generate):
+            result = text_to_sql.ask("anything", "A", full=False)
+        self.assertTrue(seen["closed_during_call"])
+        self.assertEqual(result["rows"], [[1]])
 
     def test_ask_records_sql_error(self):
         with patch.object(text_to_sql, "generate_sql", return_value="SELECT nope FROM Team"):

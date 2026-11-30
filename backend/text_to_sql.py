@@ -165,13 +165,15 @@ def ask(question: str, condition: str, full: bool) -> dict:
     question = (question or "").strip()
     if not question:
         raise AskError("Type a question first.")
-    with llm_db(full) as conn:
-        start = time.perf_counter()
-        query = generate_sql(build_prompt(condition, conn), question)
-        result, error = {"columns": [], "rows": [], "truncated": False}, None
-        try:
+    start = time.perf_counter()
+    with llm_db(full) as conn:  # closed before the ARC call, which can take up to 90 s
+        messages = build_prompt(condition, conn)
+    query = generate_sql(messages, question)
+    result, error = {"columns": [], "rows": [], "truncated": False}, None
+    try:
+        with llm_db(full) as conn:
             result = run_sql(conn, query)
-        except psycopg.Error as e:
-            error = e.diag.message_primary or str(e)
-        latency = time.perf_counter() - start
+    except psycopg.Error as e:
+        error = e.diag.message_primary or str(e)
+    latency = time.perf_counter() - start
     return {"sql": query, **result, "latency_seconds": round(latency, 3), "error": error}

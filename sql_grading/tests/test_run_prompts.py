@@ -35,7 +35,8 @@ class RunPromptsTest(unittest.TestCase):
         self.assertEqual(data["prompts"], ["prompt_a", "prompt_b", "prompt_c"])
         q1 = data["questions"][0]["runs"]
         self.assertEqual(q1["prompt_a"]["sql"], "SELECT 1")
-        self.assertEqual(q1["prompt_b"]["sql"], "DELETE FROM Team")
+        self.assertIsNone(q1["prompt_b"]["sql"])  # the grader runs `sql` as the main user, so refused SQL stays out
+        self.assertEqual(q1["prompt_b"]["refused_sql"], "DELETE FROM Team")
         self.assertEqual(q1["prompt_b"]["generation_error"], "refused")
         self.assertIsNone(q1["prompt_c"]["sql"])
         self.assertIn("off VPN", q1["prompt_c"]["generation_error"])

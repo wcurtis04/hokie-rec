@@ -32,8 +32,9 @@ def run_one(question: str, condition: str) -> dict:
     start = time.perf_counter()
     try:
         result = text_to_sql.ask(question, condition, full=True)
-    except text_to_sql.AskError as e:  # SQL the guard refused still counts as an answer (a wrong one)
-        return {"sql": e.sql, "latency_seconds": round(time.perf_counter() - start, 3), "generation_error": str(e)}
+    except text_to_sql.AskError as e:  # graded as wrong; refused SQL is kept for analysis but never run by the grader
+        return {"sql": None, "refused_sql": e.sql, "latency_seconds": round(time.perf_counter() - start, 3),
+                "generation_error": str(e)}
     except text_to_sql.LlmUnavailable as e:
         return {"sql": None, "latency_seconds": round(time.perf_counter() - start, 3),
                 "generation_error": f"LLM unavailable: {e}"}
