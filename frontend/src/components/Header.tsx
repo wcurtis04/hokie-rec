@@ -20,6 +20,7 @@ function Header() {
         <NavLink to="/teams">Teams</NavLink>
         <NavLink to="/schedule">Schedule</NavLink>
         <NavLink to="/reports">Reports</NavLink>
+        {user && <NavLink to="/ask">Ask</NavLink>}
         {(user?.role === 'official' || user?.role === 'admin') && <NavLink to="/incidents">Incidents</NavLink>}
         {user?.role === 'admin' && <NavLink to="/admin/users">Admin</NavLink>}
       </nav>

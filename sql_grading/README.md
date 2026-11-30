@@ -43,6 +43,25 @@ LLM or measure latency itself. Record each `latency_seconds` from sending the
 question until query results are returned, including SQL generation and query
 execution.
 
+## Recording runs from the Ask feature
+
+`run_prompts.py` sends every question in `question_bank.json` through the Ask feature's
+prompts A (schema only), B (schema plus 3 sample rows per table) and C (schema plus 5 example
+questions with their SQL), using the same code as `POST /api/ask` on the full read-only role.
+It needs the VT VPN, `ARC_LLM_API_KEY` and `LLM_DB_PASSWORD` in `.env`, and `python migrate.py`
+already run. From the project root:
+
+```bash
+backend/.venv/bin/python sql_grading/run_prompts.py --output sql_grading/runs/2026-11-30-benchmark.json
+python sql_grading/grade_sql.py sql_grading/runs/2026-11-30-benchmark.json --output sql_grading/runs/2026-11-30-grades.json
+```
+
+The output also stores the model name, run date and exact prompt text for the report. Each run may
+carry `generation_error` (the model gave no usable SQL, or the SQL guard refused it; refused SQL is
+saved as `refused_sql`, not `sql`, so the grader never runs it) or
+`execution_error` (the query failed on the read-only role). The runner exits with an error if any
+call could not reach ARC; rerun before grading.
+
 ## Input format
 
 The ready-to-use set of 40 natural-language questions and reference queries is in

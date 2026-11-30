@@ -1,0 +1,7 @@
+.ask-form { max-width: 720px; margin-bottom: 1.5rem; }
+.ask-form textarea { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #c6d0dc; border-radius: 3px; background: white; color: var(--ink); font: inherit; font-size: 0.95rem; resize: vertical; }
+.ask-form textarea:focus { border-color: var(--orange); outline: 3px solid rgba(232, 119, 34, 0.18); }
+.ask-form .button { justify-self: start; }
+.ask-result h2 { margin-bottom: 0.5rem; }
+.ask-sql { overflow-x: auto; padding: 0.9rem 1rem; border: 1px solid var(--line); background: #f7f9fb; font-size: 0.85rem; white-space: pre-wrap; }
+.ask-meta { color: var(--ink-soft); font-size: 0.85rem; }

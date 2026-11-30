@@ -12,6 +12,7 @@ The project was created for a database course and uses fictional data for its lo
 - **Officials and results:** Accept or decline assignments, submit game results or forfeits, and view result history. Corrections preserve earlier reports.
 - **Playoffs and incidents:** Generate and manage eligible playoff brackets, advance winners, file incident reports, and review incidents.
 - **Reports:** View league standings and participation summaries based on current application data.
+- **Ask Hokie Rec:** Signed-in users ask a question in plain English; an LLM (VT ARC) writes a read-only SQL query, and the app shows the query and its results.
 
 ## Screenshots
 
@@ -36,6 +37,10 @@ The project was created for a database course and uses fictional data for its lo
 ### Admin Page
 
 ![Admin Page showing creation of employee accounts](docs/screenshots/admin-page.png)
+
+### Ask Hokie Rec
+
+![Ask page showing a question, the generated SQL and its results](docs/screenshots/ask-results.jpg)
 
 ### Reports
 
@@ -67,6 +72,8 @@ Copy-Item .env.example .env
 ```
 
 The example configuration is for local development. The database password in `DATABASE_URL` must match `POSTGRES_PASSWORD`. The default frontend origin is `http://localhost:5173`.
+
+For Ask Hokie Rec, set `LLM_DB_PASSWORD` to any long random string (`python migrate.py` creates the read-only roles `hokierec_llm_public` and `hokierec_llm_full` with it) and put your own ARC LLM key in `ARC_LLM_API_KEY` (generate it at https://llm.arc.vt.edu under Settings > Account > API keys; ARC prohibits sharing keys). ARC only answers from the VT network or VPN.
 
 ### 2. Create the database and add sample data
 
@@ -132,3 +139,5 @@ The command preserves existing games and results and prints the demo game inform
 The standalone evaluator, input format, setup instructions, and tests are in
 [sql_grading/](./sql_grading/). Its instructions are in
 [sql_grading/README.md](./sql_grading/README.md).
+
+`sql_grading/run_prompts.py` records the Ask feature's answers to all 40 bank questions under prompts A, B and C, in the grader's input format. The design is in [docs/superpowers/specs/2026-11-30-ask-hokie-rec-design.md](docs/superpowers/specs/2026-11-30-ask-hokie-rec-design.md).

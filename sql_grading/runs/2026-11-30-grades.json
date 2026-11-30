@@ -1,0 +1,740 @@
+{
+  "question_count": 40,
+  "prompts": {
+    "prompt_a": {
+      "accuracy": 0.3,
+      "correct": 12,
+      "total": 40,
+      "median_latency_seconds": 4.3975,
+      "accuracy_by_difficulty": {
+        "easy": {
+          "accuracy": 0.2857142857142857,
+          "correct": 4,
+          "total": 14
+        },
+        "medium": {
+          "accuracy": 0.25,
+          "correct": 3,
+          "total": 12
+        },
+        "hard": {
+          "accuracy": 0.35714285714285715,
+          "correct": 5,
+          "total": 14
+        }
+      },
+      "error_types": {
+        "Bad join": {
+          "count": 0
+        },
+        "Bad filter": {
+          "count": 0
+        },
+        "Missing table or column": {
+          "count": 1
+        },
+        "Wrong aggregation": {
+          "count": 0
+        },
+        "SQL won't run": {
+          "count": 0
+        },
+        "Unclassified logical error": {
+          "count": 27
+        }
+      },
+      "question_results": [
+        {
+          "id": "q01",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q02",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q03",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q04",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q05",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q06",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q07",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q08",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q09",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q10",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q11",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q12",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q13",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q14",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q15",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q16",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q17",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q18",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q19",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q20",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q21",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q22",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q23",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q24",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q25",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q26",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q27",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q28",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q29",
+          "correct": false,
+          "error_type": "missing_table_or_column"
+        },
+        {
+          "id": "q30",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q31",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q32",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q33",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q34",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q35",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q36",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q37",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q38",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q39",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q40",
+          "correct": false,
+          "error_type": "unclassified"
+        }
+      ]
+    },
+    "prompt_b": {
+      "accuracy": 0.425,
+      "correct": 17,
+      "total": 40,
+      "median_latency_seconds": 3.9455,
+      "accuracy_by_difficulty": {
+        "easy": {
+          "accuracy": 0.42857142857142855,
+          "correct": 6,
+          "total": 14
+        },
+        "medium": {
+          "accuracy": 0.3333333333333333,
+          "correct": 4,
+          "total": 12
+        },
+        "hard": {
+          "accuracy": 0.5,
+          "correct": 7,
+          "total": 14
+        }
+      },
+      "error_types": {
+        "Bad join": {
+          "count": 0
+        },
+        "Bad filter": {
+          "count": 0
+        },
+        "Missing table or column": {
+          "count": 0
+        },
+        "Wrong aggregation": {
+          "count": 0
+        },
+        "SQL won't run": {
+          "count": 0
+        },
+        "Unclassified logical error": {
+          "count": 23
+        }
+      },
+      "question_results": [
+        {
+          "id": "q01",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q02",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q03",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q04",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q05",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q06",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q07",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q08",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q09",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q10",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q11",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q12",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q13",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q14",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q15",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q16",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q17",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q18",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q19",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q20",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q21",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q22",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q23",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q24",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q25",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q26",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q27",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q28",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q29",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q30",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q31",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q32",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q33",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q34",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q35",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q36",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q37",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q38",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q39",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q40",
+          "correct": false,
+          "error_type": "unclassified"
+        }
+      ]
+    },
+    "prompt_c": {
+      "accuracy": 0.425,
+      "correct": 17,
+      "total": 40,
+      "median_latency_seconds": 5.2555,
+      "accuracy_by_difficulty": {
+        "easy": {
+          "accuracy": 0.5714285714285714,
+          "correct": 8,
+          "total": 14
+        },
+        "medium": {
+          "accuracy": 0.25,
+          "correct": 3,
+          "total": 12
+        },
+        "hard": {
+          "accuracy": 0.42857142857142855,
+          "correct": 6,
+          "total": 14
+        }
+      },
+      "error_types": {
+        "Bad join": {
+          "count": 0
+        },
+        "Bad filter": {
+          "count": 0
+        },
+        "Missing table or column": {
+          "count": 1
+        },
+        "Wrong aggregation": {
+          "count": 0
+        },
+        "SQL won't run": {
+          "count": 1
+        },
+        "Unclassified logical error": {
+          "count": 21
+        }
+      },
+      "question_results": [
+        {
+          "id": "q01",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q02",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q03",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q04",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q05",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q06",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q07",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q08",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q09",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q10",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q11",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q12",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q13",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q14",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q15",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q16",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q17",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q18",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q19",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q20",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q21",
+          "correct": false,
+          "error_type": "missing_table_or_column"
+        },
+        {
+          "id": "q22",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q23",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q24",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q25",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q26",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q27",
+          "correct": false,
+          "error_type": "sql_wont_run"
+        },
+        {
+          "id": "q28",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q29",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q30",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q31",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q32",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q33",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q34",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q35",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q36",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q37",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q38",
+          "correct": false,
+          "error_type": "unclassified"
+        },
+        {
+          "id": "q39",
+          "correct": true,
+          "error_type": null
+        },
+        {
+          "id": "q40",
+          "correct": false,
+          "error_type": "unclassified"
+        }
+      ]
+    }
+  }
+}
