@@ -60,11 +60,13 @@ privilege. `migrate.py` creates them because their passwords come from `.env`, w
 scripts can't read. The README setup steps already run `migrate.py`.
 
 - The public role can read what the app already serves without a login: Sport, League, LeagueView,
-  Team, RosterMembership, Facility, Game, `Users(user_id, first_name, last_name)`, and
-  `LatestScoreReport(game_id, home_score, away_score, forfeit_team_id)`. The public schedule shows
-  scores but not who submitted them, so `submitted_by` stays out.
-- The full role gets everything the public role has, plus all of `LatestScoreReport`, ScoreReport,
-  OfficiatingAssignment, IncidentReport, MembershipPeriod and `Users(role, is_active)`.
+  Team, Facility, Game, `RosterMembership(membership_id, team_id, user_id, status)`,
+  `LatestScoreReport(game_id, home_score, away_score, forfeit_team_id)`, and a `PublicPlayer` view
+  with the names of roster members and team captains only. The public pages show roster status but
+  not invite, join or leave dates, and scores but not who submitted them, so those columns stay out.
+- The full role reads Sport, League, LeagueView, Team, Facility, Game, all of RosterMembership,
+  LatestScoreReport, ScoreReport, OfficiatingAssignment, IncidentReport and MembershipPeriod, and
+  `Users(user_id, first_name, last_name, role, is_active)`.
 - Views run with their owner's rights, so the role gets grants on the views and their columns, not
   on any table a view reads from.
 
@@ -119,6 +121,9 @@ Who may use Ask, and over which data? The options are (a) any signed-in user ove
 (b) tiered access, with public data for everyone signed in and full data for admins, or (c) admins
 only. Until the group decides, we use (b). It meets "signed-in users only" and loosens none of the
 app's existing checks.
+
+Open decision: may signed-in users see every account's name through Ask? Options: all accounts, or
+only people the public pages already name. Interim: only roster members and captains (`PublicPlayer`).
 
 ## Risks to note in the progress report (2.5)
 

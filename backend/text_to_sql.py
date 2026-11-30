@@ -29,10 +29,9 @@ INSTRUCTIONS = (
 EXAMPLES = [
     ("Which leagues are in the Fall 2026 term?",
      "SELECT league_id, league_name FROM LeagueView WHERE term = 'Fall 2026' ORDER BY league_name"),
-    ("Who is actively on the roster of the team named Rapid Throws?",
-     "SELECT u.first_name, u.last_name FROM RosterMembership r JOIN Team t ON t.team_id = r.team_id "
-     "JOIN Users u ON u.user_id = r.user_id WHERE t.team_name = 'Rapid Throws' AND r.status = 'active' "
-     "ORDER BY u.last_name, u.first_name"),
+    ("Which leagues are open for registration right now?",
+     "SELECT league_id, league_name FROM LeagueView WHERE NOW() BETWEEN reg_open_at AND reg_close_at "
+     "ORDER BY league_name"),
     ("How many home games has each team been scheduled for?",
      "SELECT t.team_name, COUNT(g.game_id) AS home_games FROM Team t LEFT JOIN Game g ON g.home_team_id = t.team_id "
      "GROUP BY t.team_id, t.team_name ORDER BY t.team_name"),
@@ -154,10 +153,11 @@ def run_sql(conn, query: str, limit: int = MAX_ROWS) -> dict:
     check_select(query)
     with conn.transaction():
         conn.execute("SET TRANSACTION READ ONLY")
-        cursor = conn.cursor(row_factory=tuple_row)
-        cursor.execute(query, prepare=True)  # extended protocol: one statement only
-        rows = cursor.fetchmany(limit + 1)
-        columns = [d.name for d in cursor.description] if cursor.description else []
+        # Server-side cursor: only limit + 1 rows ever reach the app, however large the result
+        with conn.cursor("ask", row_factory=tuple_row) as cursor:
+            cursor.execute(query)
+            rows = cursor.fetchmany(limit + 1)
+            columns = [d.name for d in cursor.description] if cursor.description else []
     return {"columns": columns, "rows": [list(r) for r in rows[:limit]], "truncated": len(rows) > limit}
 
 

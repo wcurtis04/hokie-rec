@@ -66,15 +66,27 @@ class RoleTest(unittest.TestCase):
     def test_public_cannot_read_private_columns(self):
         for query in ("SELECT email FROM Users", "SELECT * FROM IncidentReport",
                       "SELECT * FROM UserCredentials", "SELECT submitted_by FROM LatestScoreReport",
-                      "SELECT role FROM Users"):
+                      "SELECT role FROM Users", "SELECT first_name FROM Users",
+                      "SELECT joined_at FROM RosterMembership"):
             with self.subTest(query=query):
                 self.assertTrue(denied(False, query))
 
     def test_public_reads_public_data(self):
         with database.llm_db(False) as conn:
-            self.assertTrue(conn.execute("SELECT first_name FROM Users LIMIT 1").fetchall())
+            self.assertTrue(conn.execute("SELECT first_name FROM PublicPlayer LIMIT 1").fetchall())
+            self.assertTrue(conn.execute("SELECT status FROM RosterMembership LIMIT 1").fetchall())
             self.assertTrue(conn.execute("SELECT league_name FROM LeagueView LIMIT 1").fetchall())
             self.assertTrue(conn.execute("SELECT home_score FROM LatestScoreReport LIMIT 1").fetchall())
+
+    def test_public_names_only_for_roster_members_and_captains(self):
+        with database.db() as conn:
+            expected = {r["user_id"] for r in conn.execute(
+                "SELECT user_id FROM RosterMembership UNION SELECT captain_id FROM Team").fetchall()}
+            admin = conn.execute("SELECT user_id FROM Users WHERE vt_pid = %s", (ADMIN,)).fetchone()["user_id"]
+        with database.llm_db(False) as conn:
+            visible = {r["user_id"] for r in conn.execute("SELECT user_id FROM PublicPlayer").fetchall()}
+        self.assertEqual(visible, expected)
+        self.assertNotIn(admin, visible)
 
     def test_full_reads_admin_data_not_secrets(self):
         with database.llm_db(True) as conn:
@@ -151,6 +163,14 @@ class TextToSqlTest(unittest.TestCase):
         self.assertEqual(len(result["rows"]), 200)
         self.assertTrue(result["truncated"])
         self.assertEqual(result["columns"], ["n"])
+
+    def test_run_sql_streams_only_needed_rows(self):
+        # Each row sleeps 10 ms: buffering all 1,000 rows would take 10 s and hit the 5 s timeout
+        query = "SELECT g FROM (SELECT g, pg_sleep(0.01) FROM generate_series(1, 1000) g) s"
+        with database.llm_db(False) as conn:
+            result = run_sql(conn, query, limit=3)
+        self.assertEqual([r[0] for r in result["rows"]], [1, 2, 3])
+        self.assertTrue(result["truncated"])
 
     def test_ask_records_sql_error(self):
         with patch.object(text_to_sql, "generate_sql", return_value="SELECT nope FROM Team"):
