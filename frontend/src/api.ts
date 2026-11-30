@@ -298,6 +298,8 @@ export type MyGames = { upcoming: Game[]; recent: Game[] }
 // One of the signed-in official's assignments (GET /api/me/assignments)
 export type Assignment = Game & { assignment_id: number; position: string; assignment_status: string; can_respond: boolean; has_ended: boolean }
 
+export type AskResult = { sql: string; columns: string[]; rows: unknown[][]; truncated: boolean; latency_seconds: number; error: string | null }
+
 export type Facility = { facility_id: number; facility_name: string; location: string }
 
 // The round's name for a playoff game, '' for a regular-season game

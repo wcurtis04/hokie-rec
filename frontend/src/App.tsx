@@ -1,4 +1,5 @@
 import './styles/App.css'
+import Ask from './components/Ask'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './components/Home'
@@ -37,6 +38,7 @@ function App() {
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/games/:gameId/score" element={<ScoreEntry />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/ask" element={<Ask />} />
             <Route path="/incidents" element={<IncidentReports />} />
             <Route path="/admin/users" element={<AdminUsers />} />
             <Route path="/admin/setup" element={<AdminSetup />} />
