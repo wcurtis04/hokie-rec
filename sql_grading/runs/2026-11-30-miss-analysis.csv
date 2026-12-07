@@ -1,0 +1,75 @@
+prompt,question_id,difficulty,miss_label,error_type,gold_rows,model_rows,note
+prompt_a,q02,easy,column_only,,20,20,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q03,easy,column_only,,24,24,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q04,easy,column_only,,120,120,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q05,easy,real_error,bad_filter,9,0,Filters status = 'pending'; the schema value is 'invited' (0 rows vs 9).
+prompt_a,q06,easy,column_only,,18,18,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q07,easy,column_only,,4,4,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q08,easy,presentation,,72,72,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q09,easy,presentation,,24,24,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q10,easy,column_only,,20,20,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q12,easy,column_only,,8,8,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q15,medium,presentation,,183,183,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q16,medium,presentation,,108,108,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q17,medium,presentation,,72,72,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q18,medium,presentation,,72,72,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q20,medium,real_error,bad_filter,0,15,Uses left_at IS NULL instead of status = 'active' and drops role = 'player' (15 rows vs 0).
+prompt_a,q21,medium,real_error,bad_filter,20,6,"Counts every membership of an active user, not only active memberships (average 7.5-7.75 vs 7.0)."
+prompt_a,q23,medium,column_only,,48,48,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q24,medium,presentation,,20,20,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q25,medium,column_only,,24,24,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q28,hard,real_error,bad_join,20,6,Inner joins drop the 14 leagues with no active players (6 rows vs 20); counts for the other 6 are right. The question is arguably ambiguous.
+prompt_a,q29,hard,real_error,missing_table_or_column,6,,"Outer query uses home_team_id, which the team_sides CTE never selected."
+prompt_a,q31,hard,presentation,,174,174,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q32,hard,presentation,,12,12,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q34,hard,presentation,,3,3,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q35,hard,column_only,,18,18,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q38,hard,column_only,,4,4,Same rows; the result is a subset or superset of the gold columns.
+prompt_a,q39,hard,presentation,,6,6,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_a,q40,hard,presentation,,8,8,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q02,easy,column_only,,20,20,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q03,easy,presentation,,24,24,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q04,easy,column_only,,120,120,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q05,easy,real_error,bad_filter,9,0,Filters status = 'pending'; the schema value is 'invited' (0 rows vs 9).
+prompt_b,q06,easy,column_only,,18,18,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q07,easy,column_only,,4,4,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q08,easy,column_only,,72,72,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q09,easy,presentation,,24,24,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q15,medium,presentation,,183,183,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q16,medium,presentation,,108,108,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q17,medium,presentation,,72,72,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q18,medium,presentation,,72,72,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q21,medium,gold_flaw,,20,6,"Model answer is right: averages match for the 6 leagues that have teams. The gold query also returns the 14 leagues with no teams (NULL average), which the question excludes."
+prompt_b,q22,medium,real_error,bad_join,14,12,Inner join drops the 2 facilities with no games (12 rows vs 14).
+prompt_b,q24,medium,presentation,,20,20,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q25,medium,column_only,,24,24,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q28,hard,real_error,bad_join,20,6,Inner joins drop the 14 leagues with no active players (6 rows vs 20); counts for the other 6 are right. The question is arguably ambiguous.
+prompt_b,q31,hard,column_only,,174,174,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q32,hard,presentation,,12,12,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_b,q34,hard,column_only,,3,3,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q35,hard,column_only,,18,18,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q38,hard,column_only,,4,4,Same rows; the result is a subset or superset of the gold columns.
+prompt_b,q40,hard,presentation,,8,8,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_c,q02,easy,column_only,,20,20,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q03,easy,column_only,,24,24,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q04,easy,column_only,,120,120,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q05,easy,real_error,bad_filter,9,0,Filters status = 'pending'; the schema value is 'invited' (0 rows vs 9).
+prompt_c,q08,easy,column_only,,72,72,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q09,easy,column_only,,24,24,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q15,medium,presentation,,183,183,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_c,q16,medium,presentation,,108,108,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_c,q17,medium,column_only,,72,72,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q18,medium,presentation,,72,72,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_c,q21,medium,real_error,missing_table_or_column,20,,Selects l.league_name from League; that column exists only on LeagueView.
+prompt_c,q22,medium,real_error,bad_join,14,12,Inner join drops the 2 facilities with no games (12 rows vs 14).
+prompt_c,q23,medium,column_only,,48,48,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q24,medium,presentation,,20,20,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_c,q25,medium,column_only,,24,24,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q27,hard,real_error,sql_wont_run,24,,Reply cut off mid-query (max_tokens 2000 includes reasoning tokens): syntax error at end of input.
+prompt_c,q28,hard,real_error,bad_join,20,6,Inner joins drop the 14 leagues with no active players (6 rows vs 20); counts for the other 6 are right. The question is arguably ambiguous.
+prompt_c,q31,hard,presentation,,174,174,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_c,q32,hard,presentation,,12,12,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
+prompt_c,q34,hard,column_only,,3,3,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q35,hard,column_only,,18,18,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q38,hard,column_only,,4,4,Same rows; the result is a subset or superset of the gold columns.
+prompt_c,q40,hard,presentation,,8,8,"Same answer in a different shape (names joined into one column, IDs instead of names, a different extra or missing column, rounding or numeric type). Checked against gold values."
